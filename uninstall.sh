@@ -1,0 +1,3 @@
+#!/bin/sh
+sudo apt remove -y grove-torch
+systemctl --user restart APPLaunch 2>/dev/null || true
