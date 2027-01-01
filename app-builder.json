@@ -1,7 +1,7 @@
 {
   "app_name": "Zero98 Torch",
   "package_name": "zero98-torch",
-  "version": "1.5.1-1",
+  "version": "1.5.2-1",
   "store": {
     "summary": "Turn the M5Stack FlashLight unit on and off and set its brightness",
     "description": "Controls the M5Stack Unit FlashLight (U152) plugged into the CardputerZero's own Grove port. OK switches it on and off, F/X change brightness in 10% steps, Z/C in 1% steps, and 0-9 jump straight to a level. The app switches the Grove port to UART mode and turns its 5V on, and puts both back on exit. Set the DIP switch inside the unit to TORCH. Works on the stock OS and Gh0st OS. Windows 98 look, with light and dark themes (W switches). (Formerly Grove Torch.)",
@@ -32,7 +32,7 @@
       "external_display": false
     },
     "author": {
-      "display_name": "R0GUEP1CKLE",
+      "display_name": "Gr00vyZero",
       "github": "Gr00vyZero"
     },
     "source_repo": "https://github.com/Gr00vyZero/zero98-torch",
