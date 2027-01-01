@@ -77,12 +77,17 @@ class _Theme:
             if os.path.exists(path):
                 bg, base = None, None
                 for line in open(path, errors="replace"):
-                    k, _, v = line.split("#", 1)[0].partition("=") if "=" in line else ("", "", "")
-                    k, v = k.strip().lower(), v.strip()
-                    if k == "bg" and v.startswith("#") and len(v) == 7:
-                        bg = tuple(int(v[i:i + 2], 16) for i in (1, 3, 5))
-                    elif k == "base":
-                        base = v.lower()
+                    line = line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue                           # a comment line (colours start with # too)
+                    k, _, v = line.partition("=")
+                    k = k.strip().lower()
+                    if k == "bg":                          # the colour is the first word; a comment may follow
+                        v = (v.split() or [""])[0]
+                        if v.startswith("#") and len(v) == 7:
+                            bg = tuple(int(v[i:i + 2], 16) for i in (1, 3, 5))
+                    elif k == "base":                      # a name of one or more words, up to any comment
+                        base = v.split("#", 1)[0].strip().lower()
                 if bg:
                     return (0.2126 * bg[0] + 0.7152 * bg[1] + 0.0722 * bg[2]) / 255 < 0.5
                 return base not in GH0ST_LIGHT if base else True

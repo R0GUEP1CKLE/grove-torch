@@ -57,6 +57,17 @@ check("the theme is shared in ~/.config/win98-theme", json.load(open(w.THEME_FIL
 hz.key(app, L["w"], L["w"]); dark = hz.frame(app); hz.key(app, L["w"]); light = hz.frame(app)
 check("dark and light differ", dark.getpixel((100, 100)) != light.getpixel((100, 100)))
 
+# -- Auto follows a custom Gh0st palette (its colours start with #, like comments)
+pal = os.path.join(hz.HOME, ".config", "cardputerzero", "palettes"); os.makedirs(pal, exist_ok=True)
+open(os.path.join(pal, "Lightish.palette"), "w").write("# mine\nbg = #c0c0c0   # grey\nfg = #000000\n")
+open(os.path.join(pal, "Darkish.palette"), "w").write("bg = #1a1a1e\n")
+got = []
+for name in ("Lightish", "Darkish"):
+    json.dump({"gh0st.palette": name}, open(w.GH0ST_CONFIG, "w")) if os.path.isdir(os.path.dirname(w.GH0ST_CONFIG)) else None
+    w.GH0ST_PALETTE_DIRS[0] = pal
+    got.append(w.T._gh0st_dark())
+check("Auto reads a custom palette's background", got == [False, True], got)
+
 # -- screen off ----------------------------------------------------------------
 hz.key(app, L["t"])
 check("T turns the backlight off", open(Z.BACKLIGHT).read().strip() == "0" and app.dark)
