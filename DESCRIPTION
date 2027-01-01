@@ -1,0 +1,2 @@
+Turns the torch on and off and sets its brightness from the keyboard.
+Needs the unit's DIP switch on TORCH and the CardputerZero's own Grove port.

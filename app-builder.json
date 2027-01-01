@@ -1,10 +1,10 @@
 {
-  "app_name": "Grove Torch",
-  "package_name": "grove-torch",
-  "version": "1.3.0-1",
+  "app_name": "Zero98 Torch",
+  "package_name": "zero98-torch",
+  "version": "1.5.0-1",
   "store": {
     "summary": "Turn the M5Stack FlashLight unit on and off and set its brightness",
-    "description": "Controls the M5Stack Unit FlashLight (U152) plugged into the CardputerZero's own Grove port. OK switches it on and off, F/X change brightness in 10% steps, Z/C in 1% steps, and 0-9 jump straight to a level. The app switches the Grove port to UART mode and turns its 5V on, and puts both back on exit. Set the DIP switch inside the unit to TORCH. Works on the stock OS and Gh0st OS.",
+    "description": "Controls the M5Stack Unit FlashLight (U152) plugged into the CardputerZero's own Grove port. OK switches it on and off, F/X change brightness in 10% steps, Z/C in 1% steps, and 0-9 jump straight to a level. The app switches the Grove port to UART mode and turns its 5V on, and puts both back on exit. Set the DIP switch inside the unit to TORCH. Works on the stock OS and Gh0st OS. Windows 98 look, with light and dark themes (W switches). (Formerly Grove Torch.)",
     "locales": {
       "ja": {
         "summary": "M5Stack FlashLight ユニットのオン/オフと明るさを操作"
@@ -13,7 +13,7 @@
         "summary": "控制 M5Stack FlashLight 单元的开关和亮度"
       }
     },
-    "icon": "store/grove-torch_icon.png",
+    "icon": "store/zero98-torch_icon.png",
     "screenshots": [
       "store/screenshots/screenshot-0.png",
       "store/screenshots/screenshot-1.png",
@@ -28,14 +28,14 @@
       "imu": false,
       "network": false,
       "additional_hardware": true,
-      "background_service": false,
+      "background_service": true,
       "external_display": false
     },
     "author": {
       "display_name": "R0GUEP1CKLE",
-      "github": "R0GUEP1CKLE"
+      "github": "Gr00vyZero"
     },
-    "source_repo": "https://github.com/R0GUEP1CKLE/grove-torch",
+    "source_repo": "https://github.com/Gr00vyZero/zero98-torch",
     "license": "MIT",
     "share_code": "TRCH"
   }
